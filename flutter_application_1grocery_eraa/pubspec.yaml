@@ -66,6 +66,13 @@ flutter:
     - assets/ginger.png
     - assets/beefbone.png
     - assets/koky.png
+    - assets/per.png
+    - assets/egg1.png
+    - assets/egg2.png
+    - assets/egg3.png
+    - assets/egg4.png
+    - assets/egg5.png
+    - assets/egg6.png
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

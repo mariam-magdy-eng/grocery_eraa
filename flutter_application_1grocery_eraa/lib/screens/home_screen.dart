@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_item.dart';
+import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_navigation_bar.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_row.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -212,6 +213,7 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
               ),
+              //    CustomNavigationBar(),
             ],
           ),
         ),

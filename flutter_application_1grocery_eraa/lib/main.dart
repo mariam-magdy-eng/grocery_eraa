@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_navigation_bar.dart';
 import 'package:flutter_application_1grocery_eraa/screens/login_screen.dart';
 import 'package:flutter_application_1grocery_eraa/screens/sign_up_screen.dart';
 
@@ -12,6 +13,9 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: LoginScreen());
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: CustomNavigationBar(),
+    );
   }
 }
