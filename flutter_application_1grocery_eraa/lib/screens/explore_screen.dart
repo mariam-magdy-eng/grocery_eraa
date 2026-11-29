@@ -123,7 +123,7 @@ class ExploreScreen extends StatelessWidget {
                 ),
               ),
 
-              // CustomNavigationBar(),
+         
             ],
           ),
         ),
