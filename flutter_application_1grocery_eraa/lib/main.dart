@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_navigation_bar.dart';
 import 'package:flutter_application_1grocery_eraa/screens/login_screen.dart';
 import 'package:flutter_application_1grocery_eraa/screens/sign_up_screen.dart';
+import 'package:flutter_application_1grocery_eraa/screens/welcome_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,7 +16,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: CustomNavigationBar(),
+      home: WelcomeScreen(),
+      //CustomNavigationBar(),
     );
   }
 }

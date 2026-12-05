@@ -53,7 +53,6 @@ class ExploreScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: SizedBox(
@@ -67,7 +66,7 @@ class ExploreScreen extends StatelessWidget {
                         size: 22,
                       ),
                       suffixIcon: const Icon(
-                        Icons.expand_circle_down_outlined,
+                        Icons.close,
                         color: Color(0xFF181B19),
                         size: 22,
                       ),
@@ -94,9 +93,7 @@ class ExploreScreen extends StatelessWidget {
                   ),
                 ),
               ),
-
               const SizedBox(height: 20),
-
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: GridView.builder(
@@ -109,21 +106,20 @@ class ExploreScreen extends StatelessWidget {
                     mainAxisSpacing: 14,
                     childAspectRatio: 0.72,
                   ),
-
                   itemBuilder: (context, index) {
                     final item = eggs[index];
                     return CustomItem(
-                      imagePath: item.image,
-                      title: item.title,
-                      subtitle: item.subtitle,
-                      price: item.price,
-                      onAddTap: () {},
+                      item: CustomItemModel(
+                        imagePath: item.image,
+                        title: item.title,
+                        subtitle: item.subtitle,
+                        price: item.price,
+                        onAddTap: () {},
+                      ),
                     );
                   },
                 ),
               ),
-
-         
             ],
           ),
         ),

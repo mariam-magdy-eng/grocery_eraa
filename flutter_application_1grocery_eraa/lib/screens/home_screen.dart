@@ -1,14 +1,78 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_item.dart';
-import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_navigation_bar.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_row.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  Widget _buildSection({
+    required String title,
+    required List<({String image, String title, String subtitle, String price})>
+    items,
+    VoidCallback? onSeeAllTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF181725),
+                ),
+              ),
+              GestureDetector(
+                onTap: onSeeAllTap ?? () {},
+                child: const Text(
+                  "See all",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF53B175),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: items.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 14,
+              mainAxisSpacing: 14,
+              childAspectRatio: 0.72,
+            ),
+            itemBuilder: (context, index) {
+              final data = items[index];
+              return CustomItem(
+                item: CustomItemModel(
+                  imagePath: data.image,
+                  title: data.title,
+                  subtitle: data.subtitle,
+                  price: data.price,
+                  onAddTap: () {},
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final exclusiveOffers = [
+    const exclusiveOffers = [
       (
         image: "assets/banana.png",
         title: "Organic Bananas",
@@ -22,7 +86,8 @@ class HomeScreen extends StatelessWidget {
         price: "\$4.99",
       ),
     ];
-    final bestSelling = [
+
+    const bestSelling = [
       (
         image: "assets/redpepper.png",
         title: "Pell Red Pepper",
@@ -36,7 +101,8 @@ class HomeScreen extends StatelessWidget {
         price: "\$4.99",
       ),
     ];
-    final groceries = [
+
+    const groceries = [
       (
         image: "assets/beefbone.png",
         title: "Beef Bone",
@@ -52,6 +118,7 @@ class HomeScreen extends StatelessWidget {
     ];
 
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: 24),
@@ -69,7 +136,7 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               const SizedBox(
-                height: 50,
+                height: 44,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -127,97 +194,65 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Container(
-                  width: double.infinity,
-                  height: 115,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF181725),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Text(
-                    "BANNER",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              const CustomRow(titleRow: "Exclusive Offer"),
-              const SizedBox(height: 14),
-              SizedBox(
-                height: 248,
-                child: ListView.separated(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: exclusiveOffers.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 14),
-                  itemBuilder: (context, index) {
-                    final item = exclusiveOffers[index];
-                    return CustomItem(
-                      imagePath: item.image,
-                      title: item.title,
-                      subtitle: item.subtitle,
-                      price: item.price,
-                      onAddTap: () {},
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(height: 20),
-              const CustomRow(titleRow: "Exclusive Offer"),
-              const SizedBox(height: 14),
-              SizedBox(
-                height: 248,
-                child: ListView.separated(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: bestSelling.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 14),
-                  itemBuilder: (context, index) {
-                    final item = bestSelling[index];
-                    return CustomItem(
-                      imagePath: item.image,
-                      title: item.title,
-                      subtitle: item.subtitle,
-                      price: item.price,
-                      onAddTap: () {},
-                    );
-                  },
-                ),
-              ),
-
-              const SizedBox(height: 20),
-              const CustomRow(titleRow: "Groceries"),
-              const SizedBox(height: 14),
-              SizedBox(
-                height: 248,
-                child: ListView.separated(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: groceries.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 14),
-                  itemBuilder: (context, index) {
-                    final item = groceries[index];
-                    return CustomItem(
-                      imagePath: item.image,
-                      title: item.title,
-                      subtitle: item.subtitle,
-                      price: item.price,
-                      onAddTap: () {},
-                    );
-                  },
-                ),
-              ),
-              //    CustomNavigationBar(),
+              const HomeSlider(),
+              const SizedBox(height: 22),
+              _buildSection(title: "Exclusive Offer", items: exclusiveOffers),
+              const SizedBox(height: 22),
+              _buildSection(title: "Best Selling", items: bestSelling),
+              const SizedBox(height: 22),
+              _buildSection(title: "Groceries", items: groceries),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+const List<String> sliderImages = [
+  "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1000&q=80",
+];
+
+class HomeSlider extends StatelessWidget {
+  const HomeSlider({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return CarouselSlider(
+      options: CarouselOptions(
+        height: 115.0,
+        autoPlayCurve: Curves.fastOutSlowIn,
+        autoPlay: true,
+        autoPlayInterval: const Duration(seconds: 3),
+        viewportFraction: 0.92,
+        enlargeCenterPage: true,
+        enlargeFactor: 0.15,
+      ),
+      items: sliderImages.map((imageUrl) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            width: MediaQuery.of(context).size.width,
+            color: const Color(0xFFF2F3F2),
+            child: Image.network(
+              imageUrl,
+              fit: BoxFit.cover,
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) return child;
+                return const Center(
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                );
+              },
+              errorBuilder: (context, error, stackTrace) {
+                return const Center(
+                  child: Icon(Icons.broken_image_outlined, color: Colors.grey),
+                );
+              },
+            ),
+          ),
+        );
+      }).toList(),
     );
   }
 }

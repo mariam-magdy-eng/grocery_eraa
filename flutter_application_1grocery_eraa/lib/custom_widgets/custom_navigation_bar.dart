@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1grocery_eraa/screens/account_screen.dart';
+import 'package:flutter_application_1grocery_eraa/screens/beverages_screen.dart';
+import 'package:flutter_application_1grocery_eraa/screens/category_screen.dart';
 import 'package:flutter_application_1grocery_eraa/screens/explore_screen.dart';
 import 'package:flutter_application_1grocery_eraa/screens/home_screen.dart';
 import 'package:flutter_application_1grocery_eraa/screens/login_screen.dart';
+import 'package:flutter_application_1grocery_eraa/screens/mycart_screen.dart';
+import 'package:flutter_application_1grocery_eraa/screens/myfav_screen.dart';
 import 'package:flutter_application_1grocery_eraa/screens/sign_up_screen.dart';
 
 class CustomNavigationBar extends StatefulWidget {
@@ -17,10 +21,14 @@ class _CustomNavigationBarState extends State<CustomNavigationBar> {
 
   final List<Widget> screens = [
     HomeScreen(),
-    LoginScreen(),
-    SignUpScreen(),
-    AccountScreen(),
     ExploreScreen(),
+    CategoryScreen(),
+    BeveragesScreen(),
+
+    MyCartScreen(),
+    MyfavScreen(),
+
+    AccountScreen(),
   ];
 
   @override
@@ -38,14 +46,28 @@ class _CustomNavigationBarState extends State<CustomNavigationBar> {
         },
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.login), label: 'Login'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person_add),
-            label: 'Sign Up',
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Account'),
-
           BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Explore'),
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.line_style_rounded),
+            label: 'category',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.local_drink),
+            label: 'drinks',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart),
+            label: 'My cart',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.favorite),
+            label: 'My favorite',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.account_box),
+            label: 'My account',
+          ),
         ],
       ),
     );
