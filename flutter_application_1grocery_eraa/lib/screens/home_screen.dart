@@ -2,6 +2,8 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_item.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_row.dart';
+import 'package:dots_indicator/dots_indicator.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -214,45 +216,73 @@ const List<String> sliderImages = [
   "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1000&q=80",
 ];
 
-class HomeSlider extends StatelessWidget {
+class HomeSlider extends StatefulWidget {
   const HomeSlider({super.key});
 
   @override
+  State<HomeSlider> createState() => _HomeSliderState();
+}
+
+class _HomeSliderState extends State<HomeSlider> {
+  int activeindex = 0;
+  @override
   Widget build(BuildContext context) {
-    return CarouselSlider(
-      options: CarouselOptions(
-        height: 115.0,
-        autoPlayCurve: Curves.fastOutSlowIn,
-        autoPlay: true,
-        autoPlayInterval: const Duration(seconds: 3),
-        viewportFraction: 0.92,
-        enlargeCenterPage: true,
-        enlargeFactor: 0.15,
-      ),
-      items: sliderImages.map((imageUrl) {
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            width: MediaQuery.of(context).size.width,
-            color: const Color(0xFFF2F3F2),
-            child: Image.network(
-              imageUrl,
-              fit: BoxFit.cover,
-              loadingBuilder: (context, child, loadingProgress) {
-                if (loadingProgress == null) return child;
-                return const Center(
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                );
-              },
-              errorBuilder: (context, error, stackTrace) {
-                return const Center(
-                  child: Icon(Icons.broken_image_outlined, color: Colors.grey),
-                );
-              },
-            ),
+    return Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        CarouselSlider(
+          options: CarouselOptions(
+            reverse: true,
+            height: 115.0,
+            autoPlayCurve: Curves.fastOutSlowIn,
+            autoPlay: true,
+            autoPlayInterval: const Duration(seconds: 3),
+            viewportFraction: 0.92,
+            enlargeCenterPage: true,
+            enlargeFactor: 0.15,
+            onPageChanged: (index, reason) {
+              setState(() {
+                activeindex = index;
+              });
+            },
           ),
-        );
-      }).toList(),
+          items: sliderImages.map((imageUrl) {
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                width: MediaQuery.of(context).size.width,
+                color: const Color(0xFFF2F3F2),
+                child: Image.network(
+                  imageUrl,
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return const Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) {
+                    return const Center(
+                      child: Icon(
+                        Icons.broken_image_outlined,
+                        color: Colors.grey,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            );
+          }).toList(),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: AnimatedSmoothIndicator(
+            activeIndex: activeindex,
+            count: sliderImages.length,
+            effect: ExpandingDotsEffect(activeDotColor: Color(0xff53B175)),
+          ),
+        ),
+      ],
     );
   }
 }

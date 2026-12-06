@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_navigation_bar.dart';
+import 'package:flutter_application_1grocery_eraa/screens/welcome_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -17,9 +18,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void nextPage() {
     Future.delayed(Duration(seconds: 3), () {
-      Navigator.push(
+      Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => CustomNavigationBar()),
+        MaterialPageRoute(builder: (context) => WelcomeScreen()),
       );
     });
   }

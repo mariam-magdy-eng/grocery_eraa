@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_navigation_bar.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/sign_log_custom.dart';
 import 'package:flutter_application_1grocery_eraa/screens/home_screen.dart';
+import 'package:flutter_application_1grocery_eraa/screens/login_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -71,10 +72,10 @@ class WelcomeScreen extends StatelessWidget {
                     child: CustomButton(
                       text: "Get Started",
                       onTap: () {
-                        Navigator.push(
+                        Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => CustomNavigationBar(),
+                            builder: (context) => LoginScreen(),
                           ),
                         );
                       },

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1grocery_eraa/custom_widgets/custom_navigation_bar.dart';
 import 'package:flutter_application_1grocery_eraa/custom_widgets/sign_log_custom.dart';
 import 'package:flutter_application_1grocery_eraa/screens/home_screen.dart';
 import 'package:flutter_application_1grocery_eraa/screens/sign_up_screen.dart';
@@ -76,9 +77,12 @@ class LoginScreen extends StatelessWidget {
               CustomButton(
                 text: "login",
                 onTap: () {
-                  Navigator.push(
+                  Navigator.pushAndRemoveUntil(
                     context,
-                    MaterialPageRoute(builder: (context) => HomeScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => CustomNavigationBar(),
+                    ),
+                    (e) => false,
                   );
                 },
               ),
